@@ -1,0 +1,1166 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClickBuyNow 2026 � Discover. Buy. Earn.</title>
+
+  <!-- SEO -->
+  <meta name="description"
+    content="ClickBuyNow � Your universal product discovery platform. Shop trending gadgets, AI tools, digital products & exclusive deals. Earn with our affiliate & membership programs.">
+  <meta name="keywords"
+    content="trending products, AI tools, affiliate deals, digital products, membership, ClickBuyNow 2026">
+  <meta property="og:title" content="ClickBuyNow 2026 � Discover. Buy. Earn.">
+  <meta property="og:description"
+    content="Shop Marketplace � AI Tools Hub � Affiliate Deals � Membership � All in one universal platform.">
+  <link rel="canonical" href="https://www.clickbuynow.com/">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#FF5500">
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BM9DMQRG86"></script>
+  <script>window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag('js', new Date()); gtag('config', 'G-BM9DMQRG86');</script>
+
+  <!-- AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7529974915074511"
+    crossorigin="anonymous"></script>
+
+  <!-- Firebase SDK -->
+  <script type="module" src="firebase.js"></script>
+
+  <!-- Fonts: Cabinet Grotesk display + DM Sans body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Favicon -->
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23FF5500'/><text y='.88em' font-size='68' x='14'>??</text></svg>">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <!-- AMBIENT ORBS -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <!-- COOKIE BANNER -->
+  <div class="cookie-banner" id="cookieBanner">
+    <p class="cookie-text">We use cookies to improve your experience and serve relevant ads. By clicking
+      <strong>"Accept"</strong>, you agree to our use of cookies. <a href="#"
+        onclick="openLegal('privacyOverlay');return false;">Privacy Policy</a>
+    </p>
+    <div class="cookie-btns">
+      <button class="cookie-decline" onclick="dismissCookies(false)">Decline</button>
+      <button class="cookie-accept" onclick="dismissCookies(true)">Accept All</button>
+    </div>
+  </div>
+
+  <!-- ANNOUNCEMENT BAR -->
+  <div class="announce-bar">
+    ?? ClickBuyNow 2026 is LIVE � New AI Tools, Deals & Membership Tiers Available Now!
+    <a href="#membership">Get VIP Access ?</a>
+  </div>
+
+  <!-- FTC DISCLOSURE -->
+  <div class="ftc-bar">
+    <strong>Affiliate Disclosure:</strong> ClickBuyNow participates in the Amazon Associates Program and other affiliate
+    programs. We earn from qualifying purchases at no extra cost to you.
+    <a href="#" onclick="openLegal('disclosureOverlay');return false;">Learn More</a>
+  </div>
+
+  <!-- ----------------------------------
+     NAVBAR
+---------------------------------- -->
+  <nav class="navbar" id="mainNav">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">Click<span>Buy</span><em>Now</em></a>
+
+      <ul class="nav-links">
+        <li class="nav-dropdown">
+          <a href="#shop">Shop <span class="arrow">?</span></a>
+          <ul class="mega-drop">
+            <li><a href="#" onclick="setFilter('gadgets');return false;"><span class="drop-icon">??</span> Trending
+                Gadgets &amp; Tech</a></li>
+            <li><a href="#" onclick="setFilter('health');return false;"><span class="drop-icon">??</span> Health &amp;
+                Fitness</a></li>
+            <li><a href="#" onclick="setFilter('home');return false;"><span class="drop-icon">??</span> Smart Home
+                &amp;
+                Lifestyle</a></li>
+            <li><a href="#" onclick="setFilter('ai');return false;"><span class="drop-icon">??</span> AI Tools &amp;
+                Templates</a></li>
+            <li><a href="#" onclick="setFilter('digital');return false;"><span class="drop-icon">??</span> Digital
+                Products</a></li>
+          </ul>
+        </li>
+        <li><a href="#aitools">?? AI Hub</a></li>
+        <li><a href="#affiliate">?? Deals</a></li>
+        <li><a href="#membership">?? Membership</a></li>
+        <li><a href="#blog">?? Blog</a></li>
+        <li><a href="#" onclick="openLegal('contactOverlay');return false;">Contact</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <!-- THEME TOGGLE -->
+        <div class="theme-toggle-wrap" id="themeToggleWrap">
+          <div>
+            <span class="theme-auto-label" id="themeAutoLabel">AUTO</span>
+            <div class="theme-clock" id="themeClock"></div>
+          </div>
+          <div class="theme-btn-group">
+            <button class="theme-btn" id="btnThemeAuto" data-tip="Auto (time-based)" onclick="setTheme('auto')"
+              aria-label="Auto theme">??</button>
+            <button class="theme-btn" id="btnThemeLight" data-tip="Light mode (day)" onclick="setTheme('light')"
+              aria-label="Light theme">??</button>
+            <button class="theme-btn" id="btnThemeDark" data-tip="Dark mode (night)" onclick="setTheme('dark')"
+              aria-label="Dark theme">??</button>
+          </div>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="openLegal('contactOverlay')">Support</button>
+        <a href="dashboard.html" class="btn btn-primary btn-sm" style="text-decoration:none;">?? Sign In</a>
+        <button class="nav-cart" onclick="toggleWishPanel()" title="Wishlist">??<span class="nav-cart-count"
+            id="wishBadge">0</span></button>
+        <button class="hamburger" id="hamburgerBtn" onclick="toggleMobileNav()" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MOBILE NAV -->
+  <div class="mobile-nav" id="mobileNav">
+    <div class="mobile-theme-row">
+      <span>?? Theme</span>
+      <div class="theme-btn-group" style="background:var(--bg2);">
+        <button class="theme-btn" id="mBtnAuto" data-tip="Auto" onclick="setTheme('auto')" aria-label="Auto">??</button>
+        <button class="theme-btn" id="mBtnLight" data-tip="Light" onclick="setTheme('light')"
+          aria-label="Light">??</button>
+        <button class="theme-btn" id="mBtnDark" data-tip="Dark" onclick="setTheme('dark')" aria-label="Dark">??</button>
+      </div>
+    </div>
+    <a href="#shop" onclick="closeMobileNav()">?? Shop Marketplace</a>
+    <a href="dashboard.html">?? Sign In / My Dashboard</a>
+    <a href="#" onclick="setFilter('gadgets');closeMobileNav()">?? Trending Gadgets</a>
+    <a href="#" onclick="setFilter('health');closeMobileNav()">?? Health &amp; Fitness</a>
+    <a href="#" onclick="setFilter('home');closeMobileNav()">?? Smart Home</a>
+    <a href="#aitools" onclick="closeMobileNav()">?? AI Tools Hub</a>
+    <a href="#affiliate" onclick="closeMobileNav()">?? Affiliate Deals</a>
+    <a href="#membership" onclick="closeMobileNav()">?? Membership</a>
+    <a href="#blog" onclick="closeMobileNav()">?? Blog / Guides</a>
+    <a href="#" onclick="openLegal('contactOverlay');closeMobileNav()">?? Contact Us</a>
+  </div>
+
+  <!-- AFFILIATE LINK TERMINAL -->
+  <div class="modal-overlay" id="terminalOverlay">
+    <div class="modal-box" style="max-width:880px;">
+      <div class="modal-hdr">
+        <div class="modal-hdr-title" style="font-family:var(--font-m);font-size:13px;color:#3fb950;">?? AFFILIATE LINK
+          MANAGER � clickbuynow03-02</div>
+        <button class="modal-close" onclick="closeTerminal()">?</button>
+      </div>
+      <div style="padding:20px;">
+        <div
+          style="font-family:var(--font-m);font-size:12px;color:#3fb950;margin-bottom:16px;line-height:1.8;background:#0d1117;border-radius:8px;padding:16px;border:1px solid #30363d;">
+          // AFFILIATE LINK MANAGER � ClickBuyNow 2026<br>
+          // Amazon Associates Tag: clickbuynow03-02<br>
+          // Paste your real affiliate links below. Links save automatically.<br>
+          // Click "Apply All" to update every product button on the site.
+        </div>
+        <div style="display:flex;gap:10px;margin-bottom:16px;">
+          <input type="text" id="termSearch"
+            style="flex:1;background:#161b22;border:1px solid #30363d;border-radius:8px;padding:10px 14px;color:#e6edf3;font-family:var(--font-m);font-size:13px;outline:none;"
+            placeholder="Search products...">
+          <button onclick="document.getElementById('termSearch').value='';filterTermRows()"
+            style="background:#21262d;border:1px solid #30363d;border-radius:8px;padding:10px 16px;color:#8b949e;font-family:var(--font-m);font-size:12px;cursor:pointer;">Clear</button>
+        </div>
+        <div style="overflow-x:auto;max-height:380px;overflow-y:auto;">
+          <table style="width:100%;border-collapse:collapse;" id="termTable">
+            <thead>
+              <tr style="background:#161b22;">
+                <th
+                  style="font-family:var(--font-m);font-size:11px;color:#8b949e;text-align:left;padding:10px 14px;border-bottom:1px solid #21262d;text-transform:uppercase;letter-spacing:0.08em;">
+                  ID</th>
+                <th
+                  style="font-family:var(--font-m);font-size:11px;color:#8b949e;text-align:left;padding:10px 14px;border-bottom:1px solid #21262d;text-transform:uppercase;letter-spacing:0.08em;">
+                  Product</th>
+                <th
+                  style="font-family:var(--font-m);font-size:11px;color:#8b949e;text-align:left;padding:10px 14px;border-bottom:1px solid #21262d;text-transform:uppercase;letter-spacing:0.08em;">
+                  Affiliate Link</th>
+                <th style="padding:10px 14px;border-bottom:1px solid #21262d;"></th>
+              </tr>
+            </thead>
+            <tbody id="termBody"></tbody>
+          </table>
+        </div>
+        <div
+          style="display:flex;align-items:center;justify-content:space-between;margin-top:16px;padding-top:14px;border-top:1px solid #21262d;flex-wrap:wrap;gap:10px;">
+          <span style="font-family:var(--font-m);font-size:12px;color:#3fb950;" id="termStatus">? Ready � paste your
+            affiliate links above</span>
+          <span id="fbStatusBadge"
+            style="font-family:var(--font-m);font-size:11px;padding:3px 10px;border-radius:99px;background:rgba(255,165,0,0.15);color:#ffa500;border:1px solid rgba(255,165,0,0.3);margin-left:12px;">??
+            Firebase: connecting...</span>
+          <div style="display:flex;gap:8px;">
+            <button onclick="clearAllLinks()"
+              style="background:rgba(248,81,73,0.08);border:1px solid rgba(248,81,73,0.25);border-radius:8px;padding:8px 16px;color:#f85149;font-family:var(--font-m);font-size:12px;cursor:pointer;">Clear
+              All</button>
+            <button onclick="applyAllLinks()"
+              style="background:var(--orange);border:none;border-radius:8px;padding:8px 20px;color:#fff;font-family:var(--font-m);font-size:12px;font-weight:700;cursor:pointer;">?
+              Apply All Links</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ----------------------------------
+     HERO
+---------------------------------- -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="container">
+      <div class="hero-inner">
+        <div class="hero-content">
+          <div class="hero-eyebrow">
+            <span class="tag tag-orange">?? ClickBuyNow 2026 Universal Platform</span>
+          </div>
+          <h1 class="h1 hero-heading fade-up">
+            <span style="display:inline-flex;align-items:center;gap:12px;margin-bottom:8px;">
+              <span
+                style="font-size:14px;background:var(--red);color:#fff;padding:4px 12px;border-radius:99px;font-family:var(--font-m);text-transform:uppercase;letter-spacing:0.1em;animation:pulse 2s infinite;">�??�
+                LIVE NOW</span>
+            </span><br>
+            Discover.<br>
+            <span class="highlight">Buy.</span>
+            <span class="highlight-gold"> Earn.</span>
+          </h1>
+          <p class="hero-sub fade-up stagger-1">
+            Your all-in-one marketplace � trending physical products, AI tools, digital downloads, exclusive affiliate
+            deals & membership perks. One platform, infinite possibilities.
+          </p>
+          <div class="hero-ctas fade-up stagger-2">
+            <button class="btn btn-primary btn-lg"
+              onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">?? Shop Now</button>
+            <button class="btn btn-ghost btn-lg"
+              onclick="document.getElementById('aitools').scrollIntoView({behavior:'smooth'})">?? Explore AI
+              Hub</button>
+            <button class="btn btn-gold btn-lg"
+              onclick="document.getElementById('membership').scrollIntoView({behavior:'smooth'})">?? Get VIP
+              Access</button>
+          </div>
+          <div class="hero-stats fade-up stagger-3">
+            <div class="hero-stat">
+              <div class="hero-stat-num">500<span style="color:var(--orange)">+</span></div>
+              <div class="hero-stat-label">Products & Tools</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-num" style="color:var(--gold)">$2.4M</div>
+              <div class="hero-stat-label">Affiliate Earned</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-num" style="color:var(--green)">12K</div>
+              <div class="hero-stat-label">Active Members</div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual fade-up stagger-2">
+          <div class="hero-card-stack">
+            <div class="hero-vis-card" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">
+              <span class="hvc-icon">??</span>
+              <div class="hvc-label">Shop Marketplace</div>
+              <div class="hvc-title">Trending Gadgets & More</div>
+              <span class="hvc-badge badge-orange">500+ Products</span>
+            </div>
+            <div class="hero-vis-card" onclick="document.getElementById('aitools').scrollIntoView({behavior:'smooth'})">
+              <span class="hvc-icon">??</span>
+              <div class="hvc-label">AI Tools Hub</div>
+              <div class="hvc-title">Templates & Automation</div>
+              <span class="hvc-badge badge-purple">60+ AI Tools</span>
+            </div>
+            <div class="hero-vis-card"
+              onclick="document.getElementById('affiliate').scrollIntoView({behavior:'smooth'})">
+              <span class="hvc-icon">??</span>
+              <div class="hvc-label">Affiliate Deals</div>
+              <div class="hvc-title">Amazon & ClickBank</div>
+              <span class="hvc-badge badge-gold">Up to 75% commission</span>
+            </div>
+            <div class="hero-vis-card"
+              onclick="document.getElementById('membership').scrollIntoView({behavior:'smooth'})">
+              <span class="hvc-icon">??</span>
+              <div class="hvc-label">VIP Membership</div>
+              <div class="hvc-title">Exclusive Access</div>
+              <span class="hvc-badge badge-green">Starting $17/mo</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker-wrap">
+    <div class="ticker" style="animation-duration: 35s;">
+      <div class="tick-item">�??? <strong style="color:var(--green)">JUST DROPPED:</strong> iPhone 16 Pro �
+        <strong>$1,199</strong>
+      </div><span class="tick-sep">�??</span>
+      <div class="tick-item">�??� <strong style="color:var(--orange)">TRENDING:</strong> ChatGPT Prompt Pack �
+        <strong>$27</strong>
+      </div><span class="tick-sep">�??</span>
+      <div class="tick-item">�??� Garmin Fenix 8 � <strong>$799</strong></div><span class="tick-sep">�??</span>
+      <div class="tick-item">�?�� Dyson V15 Vacuum � <strong>$549</strong></div><span class="tick-sep">�??</span>
+      <div class="tick-item">�??� <strong style="color:var(--gold)">TOP EARNER:</strong> Ultimate Affiliate Course �
+        <strong>$47</strong>
+      </div><span class="tick-sep">�??</span>
+      <div class="tick-item">�??� PS5 Slim � <strong>$449</strong></div><span class="tick-sep">�??</span>
+      <div class="tick-item">�?�� AI Content Generator � <strong>$37/mo</strong></div><span class="tick-sep">�??</span>
+      <div class="tick-item">�?? Apple Watch S10 � <strong>$399</strong></div><span class="tick-sep">�??</span>
+      <div class="tick-item">�??? Dyson Airwrap � <strong>$599</strong></div><span class="tick-sep">�??</span>
+      <div class="tick-item">�?? Nespresso Vertuo � <strong>$129</strong></div><span class="tick-sep">�??</span>
+      <!-- Duplicate for seamless loop -->
+      <div class="tick-item">�??? <strong style="color:var(--green)">JUST DROPPED:</strong> iPhone 16 Pro �
+        <strong>$1,199</strong>
+      </div><span class="tick-sep">�??</span>
+      <div class="tick-item">�??� <strong style="color:var(--orange)">TRENDING:</strong> ChatGPT Prompt Pack �
+        <strong>$27</strong>
+      </div><span class="tick-sep">�??</span>
+      <div class="tick-item">�??� Garmin Fenix 8 � <strong>$799</strong></div><span class="tick-sep">�??</span>
+      <div class="tick-item">�?�� Dyson V15 Vacuum � <strong>$549</strong></div><span class="tick-sep">�??</span>
+      <div class="tick-item">�??� <strong style="color:var(--gold)">TOP EARNER:</strong> Ultimate Affiliate Course �
+        <strong>$47</strong>
+      </div><span class="tick-sep">�??</span>
+      <div class="tick-item">�??� PS5 Slim � <strong>$449</strong></div><span class="tick-sep">�??</span>
+      <div class="tick-item">�?�� AI Content Generator � <strong>$37/mo</strong></div><span class="tick-sep">�??</span>
+      <div class="tick-item">�?? Apple Watch S10 � <strong>$399</strong></div><span class="tick-sep">�??</span>
+      <div class="tick-item">�??? Dyson Airwrap � <strong>$599</strong></div><span class="tick-sep">�??</span>
+      <div class="tick-item">�?? Nespresso Vertuo � <strong>$129</strong></div><span class="tick-sep">�??</span>
+    </div>
+  </div>
+
+  <!-- AdSense -->
+  <div class="container" style="padding:20px 24px;">
+    <div class="ad-slot">
+      <div class="ad-label">Advertisement</div>
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7529974915074511" data-ad-slot="1234567890"
+        data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+  </div>
+
+  <!-- ----------------------------------
+     SHOP MARKETPLACE
+---------------------------------- -->
+  <section id="shop" class="section-pad">
+    <div class="container">
+      <div class="sec-row fade-up">
+        <div>
+          <span class="tag tag-orange" style="margin-bottom:14px;display:inline-flex;">?? Shop Marketplace</span>
+          <h2 class="h2">Trending Products<br><span class="highlight">Across Every Category</span></h2>
+        </div>
+        <button class="btn btn-ghost" onclick="openTerminal()">?? Manage Affiliate Links</button>
+      </div>
+
+      <!-- Category Tiles -->
+      <div class="shop-cats fade-up">
+        <div class="shop-cat cat-gadgets" onclick="setFilter('gadgets')"><span class="cat-emoji">??</span>
+          <div class="cat-name">Gadgets &amp; Tech</div>
+          <div class="cat-count">8 products</div>
+        </div>
+        <div class="shop-cat cat-health" onclick="setFilter('health')"><span class="cat-emoji">??</span>
+          <div class="cat-name">Health &amp; Fitness</div>
+          <div class="cat-count">5 products</div>
+        </div>
+        <div class="shop-cat cat-home" onclick="setFilter('home')"><span class="cat-emoji">??</span>
+          <div class="cat-name">Smart Home</div>
+          <div class="cat-count">4 products</div>
+        </div>
+        <div class="shop-cat cat-ai" onclick="setFilter('ai')"><span class="cat-emoji">??</span>
+          <div class="cat-name">AI Tools</div>
+          <div class="cat-count">4 products</div>
+        </div>
+        <div class="shop-cat cat-digital" onclick="setFilter('digital')"><span class="cat-emoji">??</span>
+          <div class="cat-name">Digital Products</div>
+          <div class="cat-count">4 products</div>
+        </div>
+      </div>
+
+      <!-- Search & Filter -->
+      <div class="shop-controls fade-up">
+        <div class="search-box">
+          <span class="search-icon">??</span>
+          <input type="text" id="productSearch" placeholder="Search products, brands�" autocomplete="off"
+            oninput="renderProducts(); handleLiveSearch(this.value)">
+          <div class="search-dropdown" id="searchDropdown"></div>
+        </div>
+        <div class="filter-btns">
+          <button class="flt-btn active" data-filter="all" onclick="setFilter('all')">All</button>
+          <button class="flt-btn" data-filter="gadgets" onclick="setFilter('gadgets')">?? Gadgets</button>
+          <button class="flt-btn" data-filter="health" onclick="setFilter('health')">?? Health</button>
+          <button class="flt-btn" data-filter="home" onclick="setFilter('home')">?? Home</button>
+          <button class="flt-btn" data-filter="ai" onclick="setFilter('ai')">?? AI</button>
+          <button class="flt-btn" data-filter="digital" onclick="setFilter('digital')">?? Digital</button>
+        </div>
+      </div>
+
+      <div class="products-grid" id="productsGrid"></div>
+      <div id="noResults" style="display:none;text-align:center;padding:56px;color:var(--text-3);">
+        <div style="font-size:3rem;margin-bottom:12px;">??</div>
+        <p>No products found. Try a different search or filter.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEAL OF THE DAY -->
+  <section class="deal-section section-pad-sm">
+    <div class="container">
+      <div class="deal-banner fade-up">
+        <div class="deal-info">
+          <div class="deal-label"><span
+              style="display:inline-block;animation:pulse 2s infinite;color:var(--red);">??</span> Deal of the Day �
+            Limited Time</div>
+          <div class="deal-title">Dyson V15 Detect � <span>Save $150 Today Only</span></div>
+          <p class="deal-desc">Best-in-class cordless vacuum with laser dust detection, 60-min runtime & HEPA
+            filtration. Our top-selling home product.</p>
+        </div>
+        <div class="deal-countdown">
+          <div class="deal-unit"><span class="deal-num" id="deal-h">00</span><span class="deal-unit-label">Hours</span>
+          </div>
+          <span class="deal-colon">:</span>
+          <div class="deal-unit"><span class="deal-num" id="deal-m">00</span><span class="deal-unit-label">Mins</span>
+          </div>
+          <span class="deal-colon">:</span>
+          <div class="deal-unit"><span class="deal-num" id="deal-s">00</span><span class="deal-unit-label">Secs</span>
+          </div>
+        </div>
+        <div class="deal-cta">
+          <span class="deal-save-pill" style="box-shadow: 0 0 16px var(--green-glow);">?? Save $150</span>
+          <a href="#" id="deal-btn" class="btn btn-primary btn-lg" onclick="handleBuy(event,'p8')">Check Price ?</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AdSense Mid -->
+  <div class="container" style="padding:8px 24px 20px;">
+    <div class="ad-slot">
+      <div class="ad-label">Advertisement</div>
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7529974915074511" data-ad-slot="1234567890"
+        data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+  </div>
+
+  <!-- ----------------------------------
+     AI TOOLS HUB
+---------------------------------- -->
+  <section id="aitools" class="section-pad">
+    <div class="container">
+      <div class="sec-hdr center fade-up">
+        <span class="tag tag-purple" style="margin-bottom:14px;display:inline-flex;">?? AI Tools Hub</span>
+        <h2 class="h2">Ready-to-Use <span class="highlight-gold">AI Products</span></h2>
+        <p class="section-sub">ChatGPT prompts, automation workflows, content generators & AI templates � everything
+          you
+          need to supercharge your productivity.</p>
+      </div>
+
+      <div class="ai-grid">
+        <div class="ai-sidebar fade-up">
+          <div class="ai-sidebar-card">
+            <div class="ai-premium-badge">? Premium Access</div>
+            <div class="ai-sidebar-title">Unlock the Full<br><span style="color:var(--purple)">AI Tools Library</span>
+            </div>
+            <div class="ai-sidebar-sub">Get unlimited access to 60+ AI tools, monthly new releases, and personal
+              customization support.</div>
+            <div class="ai-feature-list">
+              <div class="ai-feature"><span class="ai-feature-icon">?</span> 60+ AI Templates & Prompts</div>
+              <div class="ai-feature"><span class="ai-feature-icon">?</span> ChatGPT Mega Prompt Packs</div>
+              <div class="ai-feature"><span class="ai-feature-icon">?</span> Business Automation Scripts</div>
+              <div class="ai-feature"><span class="ai-feature-icon">?</span> Content Generator Toolkit</div>
+              <div class="ai-feature"><span class="ai-feature-icon">?</span> New Tools Added Monthly</div>
+              <div class="ai-feature"><span class="ai-feature-icon">?</span> Priority Support</div>
+            </div>
+            <button class="btn btn-purple btn-lg" style="width:100%;"
+              onclick="document.getElementById('membership').scrollIntoView({behavior:'smooth'})">Get Premium Access
+              ?</button>
+            <div style="text-align:center;margin-top:10px;font-size:12px;color:var(--text-3);">Starting at $27/month �
+              Cancel anytime</div>
+          </div>
+        </div>
+
+        <div class="ai-tools-grid" id="aiToolsGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ----------------------------------
+     AFFILIATE DEALS
+---------------------------------- -->
+  <section id="affiliate" class="section-pad">
+    <div class="container">
+      <div class="sec-hdr fade-up">
+        <span class="tag tag-gold" style="margin-bottom:14px;display:inline-flex;">?? Affiliate Deals</span>
+        <h2 class="h2">Curated <span class="highlight-gold">Affiliate Offers</span></h2>
+        <p class="section-sub">Hand-picked deals from Amazon, ClickBank & Shopify � featuring top-selling products,
+          comparison tables and "Best of 2026" lists.</p>
+      </div>
+
+      <div class="aff-tabs fade-up">
+        <button class="aff-tab active" onclick="setAffTab('all',this)">All Deals</button>
+        <button class="aff-tab" onclick="setAffTab('amazon',this)">Amazon Offers</button>
+        <button class="aff-tab" onclick="setAffTab('clickbank',this)">ClickBank Products</button>
+        <button class="aff-tab" onclick="setAffTab('shopify',this)">Shopify Apps</button>
+      </div>
+
+      <div class="aff-grid" id="affGrid"></div>
+
+      <!-- Comparison Table -->
+      <div class="compare-table fade-up" style="margin-top:48px;">
+        <div style="padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;">
+          <span class="tag tag-gold">?? Best of 2026</span>
+          <span style="font-family:var(--font-d);font-size:16px;font-weight:700;">Top Affiliate Programs Compared</span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Platform</th>
+              <th>Commission</th>
+              <th>Cookie Duration</th>
+              <th>Payout Speed</th>
+              <th>Best For</th>
+              <th>Rating</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="compare-name">Amazon Associates</td>
+              <td>1�10%</td>
+              <td>24 hours</td>
+              <td>60 days</td>
+              <td>Physical Products</td>
+              <td style="color:var(--gold)">?????</td>
+            </tr>
+            <tr>
+              <td class="compare-name">ClickBank</td>
+              <td>20�75%</td>
+              <td>60 days</td>
+              <td>Weekly</td>
+              <td>Digital Products</td>
+              <td style="color:var(--gold)">?????</td>
+            </tr>
+            <tr>
+              <td class="compare-name">Shopify Partners</td>
+              <td>$58+/sale</td>
+              <td>30 days</td>
+              <td>Monthly</td>
+              <td>SaaS / Apps</td>
+              <td style="color:var(--gold)">?????</td>
+            </tr>
+            <tr>
+              <td class="compare-name">Impact Radius</td>
+              <td>5�50%</td>
+              <td>30 days</td>
+              <td>Net 30</td>
+              <td>SaaS &amp; Brands</td>
+              <td style="color:var(--gold)">?????</td>
+            </tr>
+            <tr>
+              <td class="compare-name">ShareASale</td>
+              <td>2�30%</td>
+              <td>30�90 days</td>
+              <td>20th monthly</td>
+              <td>Retail &amp; Niche</td>
+              <td style="color:var(--gold)">?????</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ----------------------------------
+     MEMBERSHIP
+---------------------------------- -->
+  <section id="membership" class="section-pad">
+    <div class="container">
+      <div class="sec-hdr center fade-up">
+        <span class="tag tag-purple" style="margin-bottom:14px;display:inline-flex;">?? Membership Area</span>
+        <h2 class="h2">Choose Your <span class="highlight">Access Level</span></h2>
+        <p class="section-sub">From free browsing to full VIP access � unlock premium tools, exclusive deals, and
+          insider content at every tier.</p>
+      </div>
+
+      <div class="membership-grid fade-up">
+        <!-- FREE -->
+        <div class="mem-card mem-free">
+          <div class="mem-tier">Free Plan</div>
+          <div class="mem-price">$0</div>
+          <div class="mem-period">Forever free</div>
+          <div class="mem-divider"></div>
+          <div class="mem-features">
+            <div class="mem-feat"><span class="mem-feat-icon">?</span> Browse all public products</div>
+            <div class="mem-feat"><span class="mem-feat-icon">?</span> Access affiliate deals</div>
+            <div class="mem-feat"><span class="mem-feat-icon">?</span> Read blog & guides</div>
+            <div class="mem-feat"><span class="mem-feat-icon">?</span> Newsletter subscription</div>
+            <div class="mem-feat disabled"><span class="mem-feat-icon">??</span> AI Tool Library</div>
+            <div class="mem-feat disabled"><span class="mem-feat-icon">??</span> Premium deals</div>
+            <div class="mem-feat disabled"><span class="mem-feat-icon">??</span> VIP content</div>
+          </div>
+          <button class="btn btn-ghost" style="width:100%;">Get Started Free</button>
+        </div>
+
+        <!-- PREMIUM -->
+        <div class="mem-card mem-premium popular">
+          <div class="mem-popular-tag">? MOST POPULAR</div>
+          <div class="mem-tier">Premium Plan</div>
+          <div class="mem-price" style="color:var(--purple)">$27</div>
+          <div class="mem-period">per month � billed monthly</div>
+          <div class="mem-divider"></div>
+          <div class="mem-features">
+            <div class="mem-feat"><span class="mem-feat-icon">?</span> Everything in Free</div>
+            <div class="mem-feat"><span class="mem-feat-icon">?</span> Full AI Tools Library (60+)</div>
+            <div class="mem-feat"><span class="mem-feat-icon">?</span> ChatGPT Prompt Mega Pack</div>
+            <div class="mem-feat"><span class="mem-feat-icon">?</span> Exclusive deals & discounts</div>
+            <div class="mem-feat"><span class="mem-feat-icon">?</span> Monthly new AI tools</div>
+            <div class="mem-feat"><span class="mem-feat-icon">?</span> Email support (24h)</div>
+            <div class="mem-feat disabled"><span class="mem-feat-icon">??</span> VIP community access</div>
+          </div>
+          <button class="btn btn-purple" style="width:100%;">Start Premium ?</button>
+          <div style="text-align:center;margin-top:8px;font-size:11px;color:var(--text-3);">30-day money-back guarantee
+          </div>
+        </div>
+
+        <!-- VIP -->
+        <div class="mem-card mem-vip">
+          <div class="mem-tier">VIP Plan</div>
+          <div class="mem-price" style="color:var(--gold)">$97</div>
+          <div class="mem-period">per month � full access</div>
+          <div class="mem-divider"></div>
+          <div class="mem-features">
+            <div class="mem-feat"><span class="mem-feat-icon">?</span> Everything in Premium</div>
+            <div class="mem-feat"><span class="mem-feat-icon">?</span> VIP Community Forum</div>
+            <div class="mem-feat"><span class="mem-feat-icon">?</span> Insider deal alerts (first)</div>
+            <div class="mem-feat"><span class="mem-feat-icon">?</span> 1-on-1 affiliate strategy call</div>
+            <div class="mem-feat"><span class="mem-feat-icon">?</span> Custom AI tool requests</div>
+            <div class="mem-feat"><span class="mem-feat-icon">?</span> White-label license (templates)</div>
+            <div class="mem-feat"><span class="mem-feat-icon">?</span> Priority support (1h response)</div>
+          </div>
+          <button class="btn btn-gold" style="width:100%;">Go VIP ?</button>
+          <div style="text-align:center;margin-top:8px;font-size:11px;color:var(--text-3);">Limited to 500 members</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ----------------------------------
+     BLOG / GUIDES
+---------------------------------- -->
+  <section id="blog" class="section-pad">
+    <div class="container">
+      <div class="sec-row fade-up">
+        <div>
+          <span class="tag tag-orange" style="margin-bottom:14px;display:inline-flex;">?? Blog &amp; Guides</span>
+          <h2 class="h2">Reviews, Tutorials &amp;<br><span class="highlight">SEO-Rich Content</span></h2>
+        </div>
+        <button class="btn btn-ghost" onclick="showToast('Full blog coming soon!')">View All Posts ?</button>
+      </div>
+      <div class="blog-grid" id="blogGrid"></div>
+    </div>
+  </section>
+
+  <!-- ----------------------------------
+     MONETIZATION STREAMS
+---------------------------------- -->
+  <section id="monetize" class="section-pad">
+    <div class="container">
+      <div class="sec-hdr center fade-up">
+        <span class="tag tag-green" style="margin-bottom:14px;display:inline-flex;">?? Monetization Streams</span>
+        <h2 class="h2">4 Ways We <span class="highlight-green">Generate Revenue</span></h2>
+        <p class="section-sub">ClickBuyNow operates across four complementary revenue streams � creating a
+          diversified,
+          sustainable business model for 2026 and beyond.</p>
+      </div>
+      <div class="mono-grid fade-up">
+        <div class="mono-card mono-1">
+          <span class="mono-icon">??</span>
+          <div class="mono-title">Product Sales</div>
+          <p class="mono-desc">Direct commissions from physical & digital product sales through our marketplace and
+            affiliate links.</p>
+          <div class="mono-amount">40%</div>
+          <div style="font-size:11px;color:var(--text-3);margin-top:2px;">of total revenue</div>
+        </div>
+        <div class="mono-card mono-2">
+          <span class="mono-icon">??</span>
+          <div class="mono-title">Affiliate Income</div>
+          <p class="mono-desc">Amazon Associates, ClickBank, and partner affiliate commissions from product
+            recommendations.</p>
+          <div class="mono-amount">30%</div>
+          <div style="font-size:11px;color:var(--text-3);margin-top:2px;">of total revenue</div>
+        </div>
+        <div class="mono-card mono-3">
+          <span class="mono-icon">??</span>
+          <div class="mono-title">Ad Revenue</div>
+          <p class="mono-desc">Google AdSense and sponsored placements on high-traffic blog and product pages.</p>
+          <div class="mono-amount">15%</div>
+          <div style="font-size:11px;color:var(--text-3);margin-top:2px;">of total revenue</div>
+        </div>
+        <div class="mono-card mono-4">
+          <span class="mono-icon">??</span>
+          <div class="mono-title">Membership Fees</div>
+          <p class="mono-desc">Recurring monthly subscriptions for Premium ($27) and VIP ($97) membership tiers.</p>
+          <div class="mono-amount">15%</div>
+          <div style="font-size:11px;color:var(--text-3);margin-top:2px;">of total revenue</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ----------------------------------
+     TRAFFIC & GROWTH
+---------------------------------- -->
+  <section id="traffic" class="section-pad-sm">
+    <div class="container">
+      <div class="sec-hdr center fade-up">
+        <span class="tag tag-blue" style="margin-bottom:14px;display:inline-flex;">?? Traffic &amp; Growth
+          Strategy</span>
+        <h2 class="h2">How We Drive <span class="highlight">Qualified Traffic</span></h2>
+      </div>
+      <div class="traffic-grid fade-up">
+        <div class="traffic-card">
+          <span class="tc-icon">??</span>
+          <div class="tc-title">Social Media</div>
+          <p class="tc-desc">TikTok, Instagram & Threads showcasing trending products and AI tool demos.</p>
+        </div>
+        <div class="traffic-card">
+          <span class="tc-icon">??</span>
+          <div class="tc-title">SEO &amp; YouTube</div>
+          <p class="tc-desc">Long-form product reviews, buying guides & YouTube automation for organic reach.</p>
+        </div>
+        <div class="traffic-card">
+          <span class="tc-icon">??</span>
+          <div class="tc-title">Email Marketing</div>
+          <p class="tc-desc">Freebie lead magnets to build a list, then automated sequences to drive sales.</p>
+        </div>
+        <div class="traffic-card">
+          <span class="tc-icon">??</span>
+          <div class="tc-title">AI Chatbots</div>
+          <p class="tc-desc">Intelligent chatbots guide users to the right products and increase conversion rates.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ----------------------------------
+     NEWSLETTER
+---------------------------------- -->
+  <section class="section-pad-sm">
+    <div class="container">
+      <div class="newsletter-section fade-up">
+        <span class="tag tag-orange" style="margin-bottom:16px;display:inline-flex;margin:0 auto 16px;">?? Stay in the
+          Loop</span>
+        <h2 class="newsletter-title">Get Trending Deals &amp;<br><span class="highlight">AI Tools Dropped Weekly</span>
+        </h2>
+        <p class="newsletter-sub">New products, exclusive discounts & early access to launches � straight to your
+          inbox.
+          No spam.</p>
+        <div class="newsletter-form">
+          <input class="nl-input" type="email" id="nlEmail" placeholder="your@email.com">
+          <button class="btn btn-primary btn-lg" onclick="subscribeNewsletter()">Subscribe ?</button>
+        </div>
+        <p style="font-size:11px;color:var(--text-4);margin-top:12px;">Join 12,000+ subscribers. Unsubscribe anytime.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ----------------------------------
+     ABOUT / TRUST / FAQ
+---------------------------------- -->
+  <section id="about" class="section-pad">
+    <div class="container">
+      <div class="sec-hdr center fade-up">
+        <span class="tag tag-blue" style="margin-bottom:14px;display:inline-flex;">??? Why Trust ClickBuyNow</span>
+        <h2 class="h2">Built for <span class="highlight-gold">Real Results</span></h2>
+      </div>
+
+      <div class="trust-grid fade-up">
+        <div class="trust-card">
+          <span class="trust-icon">??</span>
+          <div class="trust-title">Secure & Transparent</div>
+          <div class="trust-desc">All affiliate links are clearly disclosed. We never hide our relationships with brands
+            or partners.</div>
+        </div>
+        <div class="trust-card">
+          <span class="trust-icon">?</span>
+          <div class="trust-title">Verified Products</div>
+          <div class="trust-desc">Every product is manually reviewed and verified before being listed on our platform.
+          </div>
+        </div>
+        <div class="trust-card">
+          <span class="trust-icon">??</span>
+          <div class="trust-title">Global Reach</div>
+          <div class="trust-desc">Serving customers in 45+ countries with Amazon affiliate links that work worldwide.
+          </div>
+        </div>
+        <div class="trust-card">
+          <span class="trust-icon">??</span>
+          <div class="trust-title">Always Updating</div>
+          <div class="trust-desc">Our product catalog, AI tools, and affiliate deals are updated daily to stay current
+            with trends.</div>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <div class="sec-hdr center fade-up" style="margin-top:64px;">
+        <h2 class="h2">Frequently Asked <span class="highlight">Questions</span></h2>
+      </div>
+      <div class="faq-list fade-up">
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">What is ClickBuyNow? <span class="faq-arrow">?</span></button>
+          <div class="faq-a">ClickBuyNow is a universal product discovery and affiliate marketing platform. We curate
+            trending physical products, AI tools, digital downloads, and exclusive affiliate deals � all in one place.
+            We earn affiliate commissions from qualifying purchases at no extra cost to you.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">How do affiliate links work? <span
+              class="faq-arrow">?</span></button>
+          <div class="faq-a">When you click a "Check Price" button and make a purchase on Amazon or another platform, we
+            earn a small commission. The price you pay is identical � our commission comes from the retailer, not from
+            you. Our Amazon Associates tag is: <strong>clickbuynow03-02</strong>.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">What do I get with a Premium membership? <span
+              class="faq-arrow">?</span></button>
+          <div class="faq-a">Premium members get full access to our 60+ AI tool library, ChatGPT prompt packs, monthly
+            new tool releases, exclusive deals, and email support. It's $27/month with a 30-day money-back guarantee.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">Are the products on your site authentic? <span
+              class="faq-arrow">?</span></button>
+          <div class="faq-a">Yes. All products link directly to verified Amazon listings or other trusted retailers. We
+            do not fulfill or ship products ourselves � you purchase directly from the retailer through our affiliate
+            links.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">How do I contact support? <span
+              class="faq-arrow">?</span></button>
+          <div class="faq-a">Click the "Contact" link in the navigation or email us at <strong><a
+                href="/cdn-cgi/l/email-protection" class="__cf_email__"
+                data-cfemail="91f8fff7fed1f2fdf8f2faf3e4e8fffee6bff2fefc">[email&#160;protected]</a></strong>. Premium
+            members receive 24h response time; VIP members receive 1h priority support.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AdSense Bottom -->
+  <div class="container" style="padding:0 24px 20px;">
+    <div class="ad-slot">
+      <div class="ad-label">Advertisement</div>
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7529974915074511" data-ad-slot="1234567890"
+        data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+  </div>
+
+  <!-- ----------------------------------
+     FOOTER
+---------------------------------- -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="footer-brand-logo">Click<span>Buy</span><em>Now</em></span>
+          <p>Your universal product discovery platform � Shop, learn, earn, and grow with ClickBuyNow in 2026 and
+            beyond.</p>
+          <p style="margin-top:10px;font-size:11px;color:var(--text-4);">Amazon Associates ID: clickbuynow03-02</p>
+          <div style="margin-top:16px;display:flex;gap:8px;">
+            <button class="social-btn" title="Facebook">??</button>
+            <button class="social-btn" title="TikTok">??</button>
+            <button class="social-btn" title="YouTube">??</button>
+            <button class="social-btn" title="Instagram">??</button>
+            <button class="social-btn" title="Twitter/X">??</button>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="#" onclick="setFilter('gadgets')">?? Gadgets &amp; Tech</a></li>
+            <li><a href="#" onclick="setFilter('health')">?? Health &amp; Fitness</a></li>
+            <li><a href="#" onclick="setFilter('home')">?? Smart Home</a></li>
+            <li><a href="#" onclick="setFilter('digital')">?? Digital Products</a></li>
+            <li><a href="#" onclick="setFilter('ai')">?? AI Tools</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="#aitools">?? AI Hub</a></li>
+            <li><a href="#affiliate">?? Deals</a></li>
+            <li><a href="#membership">?? Membership</a></li>
+            <li><a href="#blog">?? Blog</a></li>
+            <li><a href="#monetize">?? Revenue Model</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#" onclick="openLegal('privacyOverlay');return false;">Privacy Policy</a></li>
+            <li><a href="#" onclick="openLegal('termsOverlay');return false;">Terms &amp; Conditions</a></li>
+            <li><a href="#" onclick="openLegal('disclosureOverlay');return false;">Affiliate Disclosure</a></li>
+            <li><a href="#" onclick="openLegal('contactOverlay');return false;">Contact Us</a></li>
+            <li><a href="#" onclick="openTerminal();return false;">?? Link Manager</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="footer-copy">� 2026 ClickBuyNow. All rights reserved. | Amazon Associates: clickbuynow03-02</span>
+        <div class="footer-social">
+          <button class="social-btn" title="Privacy" onclick="openLegal('privacyOverlay')">??</button>
+          <button class="social-btn" title="Terms" onclick="openLegal('termsOverlay')">??</button>
+          <button class="social-btn" title="Disclosure" onclick="openLegal('disclosureOverlay')">??</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WISHLIST FAB + PANEL -->
+  <button class="wish-fab" id="wishFab" onclick="toggleWishPanel()">
+    ?? <span class="wish-fab-count" id="wishFabCount">0</span>
+  </button>
+  <div class="wish-panel" id="wishPanel">
+    <div class="wish-panel-hdr">
+      <div class="wish-panel-title">?? My Wishlist</div>
+      <button class="wish-close-btn" onclick="toggleWishPanel()">?</button>
+    </div>
+    <div class="wish-items-list" id="wishItemsList">
+      <div class="wish-empty">No items saved yet.<br>Click ?? on any product to save it!</div>
+    </div>
+  </div>
+
+  <!-- PRODUCT MODAL -->
+  <div class="modal-overlay" id="productModal">
+    <div class="modal-box">
+      <div class="modal-hdr">
+        <div class="modal-hdr-title" id="modalTitle">Product Details</div>
+        <button class="modal-close" onclick="closeModal()">?</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-img" id="modalImgWrap">
+          <img id="modalImg" src="" alt="" style="display:none;width:100%;height:100%;object-fit:cover;">
+          <span id="modalEmoji" style="font-size:7rem;"></span>
+        </div>
+        <div class="modal-brand" id="modalBrand"></div>
+        <div class="modal-name" id="modalName"></div>
+        <div class="modal-rating" id="modalRating"></div>
+        <div class="modal-desc" id="modalDesc"></div>
+        <div class="modal-price-row">
+          <div class="modal-price" id="modalPrice"></div>
+          <div class="modal-old" id="modalOld"></div>
+        </div>
+        <div class="modal-specs" id="modalSpecs" style="display:none;"></div>
+        <div class="modal-actions">
+          <a href="#" id="modalBuyBtn" class="modal-buy-btn" target="_blank" rel="noopener noreferrer sponsored">Check
+            Price on Amazon ??</a>
+          <button class="modal-wish-btn" id="modalWishBtn" onclick="toggleWishlistFromModal()">??</button>
+        </div>
+        <small style="display:block;margin-top:10px;font-size:11px;color:var(--text-4);">* Affiliate link �
+          ClickBuyNow
+          earns a commission at no extra cost to you. (clickbuynow03-02)</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEGAL MODALS -->
+  <!-- Privacy Policy -->
+  <div class="legal-overlay" id="privacyOverlay">
+    <div class="legal-box">
+      <div class="legal-hdr">
+        <div class="legal-hdr-title">Privacy Policy � ClickBuyNow</div><button class="legal-close"
+          onclick="closeLegal('privacyOverlay')">?</button>
+      </div>
+      <div class="legal-content">
+        <h2>Privacy Policy</h2>
+        <p><strong>Effective:</strong> January 1, 2026 | <strong>Updated:</strong> January 1, 2026</p>
+        <p>ClickBuyNow ("we," "us," "our") operates clickbuynow.com. This policy explains how we collect, use, and
+          protect your information.</p>
+        <h2>Information We Collect</h2>
+        <ul>
+          <li><strong>Usage Data:</strong> Pages visited, device info, browser type � via Google Analytics.</li>
+          <li><strong>Email:</strong> If you subscribe to our newsletter.</li>
+          <li><strong>Cookies:</strong> For site functionality, analytics, and advertising via Google AdSense.</li>
+        </ul>
+        <h2>How We Use It</h2>
+        <ul>
+          <li>Improve site experience and personalization</li>
+          <li>Analyze traffic via Google Analytics</li>
+          <li>Serve ads via Google AdSense</li>
+          <li>Send newsletters (opt-out anytime)</li>
+        </ul>
+        <h2>Third-Party Services</h2>
+        <ul>
+          <li><strong>Google Analytics</strong> � traffic analysis</li>
+          <li><strong>Google AdSense</strong> � advertising</li>
+          <li><strong>Amazon Associates</strong> � affiliate links</li>
+          <li><strong>ClickBank / Shopify Partners</strong> � affiliate programs</li>
+        </ul>
+        <h2>Your Rights</h2>
+        <p>You may request access, correction, or deletion of your data by contacting us at <a
+            href="/cdn-cgi/l/email-protection#eb9b99829d8a8892ab8887828880899e9285849cc5888486"><span
+              class="__cf_email__"
+              data-cfemail="f8888a918e999b81b89b94919b939a8d8196978fd69b9795">[email&#160;protected]</span></a>.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Terms -->
+  <div class="legal-overlay" id="termsOverlay">
+    <div class="legal-box">
+      <div class="legal-hdr">
+        <div class="legal-hdr-title">Terms &amp; Conditions � ClickBuyNow</div><button class="legal-close"
+          onclick="closeLegal('termsOverlay')">?</button>
+      </div>
+      <div class="legal-content">
+        <h2>Terms &amp; Conditions</h2>
+        <p><strong>Effective:</strong> January 1, 2026</p>
+        <p>By using ClickBuyNow, you agree to these Terms. If you disagree, please do not use our site.</p>
+        <h2>What We Do</h2>
+        <p>ClickBuyNow is a product discovery and affiliate marketing platform. We do not sell products directly � we
+          link to third-party retailers (primarily Amazon) and earn commissions on qualifying purchases.</p>
+        <h2>Acceptable Use</h2>
+        <ul>
+          <li>You must be 13+ to use this site</li>
+          <li>Do not copy or redistribute our content without permission</li>
+          <li>Do not use our site for unlawful purposes</li>
+        </ul>
+        <h2>Pricing & Availability</h2>
+        <p>Prices shown are indicative and may differ from actual retailer pricing. Always confirm the final price
+          before purchasing.</p>
+        <h2>Limitation of Liability</h2>
+        <p>ClickBuyNow is not liable for indirect, incidental, or consequential damages arising from use of this website
+          or products purchased through our links.</p>
+        <h2>Contact</h2>
+        <p>Questions: <a href="/cdn-cgi/l/email-protection#204c4547414c60434c49434b4255594e4f570e434f4d"><span
+              class="__cf_email__"
+              data-cfemail="0569606264694566696c666e67707c6b6a722b666a68">[email&#160;protected]</span></a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Disclosure -->
+  <div class="legal-overlay" id="disclosureOverlay">
+    <div class="legal-box">
+      <div class="legal-hdr">
+        <div class="legal-hdr-title">Affiliate Disclosure � ClickBuyNow</div><button class="legal-close"
+          onclick="closeLegal('disclosureOverlay')">?</button>
+      </div>
+      <div class="legal-content">
+        <h2>Affiliate Disclosure</h2>
+        <p><strong>Updated:</strong> January 1, 2026</p>
+        <p>ClickBuyNow participates in the <strong>Amazon Services LLC Associates Program</strong> and other affiliate
+          marketing programs including ClickBank, Shopify Partners, Impact Radius, and ShareASale.</p>
+        <h2>How We Earn</h2>
+        <p>When you click a product link on ClickBuyNow and make a purchase, we earn a commission at <strong>no
+            additional cost to you</strong>. The price is the same whether or not you use our links.</p>
+        <h2>Our Commitment</h2>
+        <p>We only feature products we believe provide genuine value. Our recommendations are based on quality,
+          popularity, and user benefit � not commission rates.</p>
+        <h2>Amazon Associates Tag</h2>
+        <p>Our Amazon tag is: <strong>clickbuynow03-02</strong></p>
+        <p>Questions: <a href="/cdn-cgi/l/email-protection#adc4c3cbc2edcec1c4cec6cfd8d4c3c2da83cec2c0"><span
+              class="__cf_email__"
+              data-cfemail="ea83848c85aa8986838981889f9384859dc4898587">[email&#160;protected]</span></a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact -->
+  <div class="legal-overlay" id="contactOverlay">
+    <div class="legal-box">
+      <div class="legal-hdr">
+        <div class="legal-hdr-title">Contact Us � ClickBuyNow</div><button class="legal-close"
+          onclick="closeLegal('contactOverlay')">?</button>
+      </div>
+      <div class="legal-content">
+        <h2>Get in Touch</h2>
+        <p><strong>Email:</strong> <a
+            href="/cdn-cgi/l/email-protection#c6afa8a0a986a5aaafa5ada4b3bfa8a9b1e8a5a9ab"><span class="__cf_email__"
+              data-cfemail="31585f575e71525d58525a5344485f5e461f525e5c">[email&#160;protected]</span></a><br><strong>Response
+            time:</strong> 24�48h (1h for VIP members)</p>
+        <div class="contact-form">
+          <div class="cf-field"><label>Your Name *</label><input type="text" id="cfName" placeholder="Jane Doe"></div>
+          <div class="cf-field"><label>Email Address *</label><input type="email" id="cfEmail"
+              placeholder="jane@example.com"></div>
+          <div class="cf-field"><label>Subject</label>
+            <select id="cfSubject">
+              <option value="">� Select topic �</option>
+              <option>Product Suggestion</option>
+              <option>Affiliate Partnership</option>
+              <option>Membership Support</option>
+              <option>AI Tools Question</option>
+              <option>Bug / Technical Issue</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="cf-field"><label>Message *</label><textarea id="cfMsg" rows="5"
+              placeholder="How can we help you?"></textarea></div>
+          <button class="cf-submit" onclick="submitContact()">Send Message ?</button>
+          <div class="cf-success" id="cfSuccess">? Message received! We'll reply within 24�48 hours.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Blog Post Modal -->
+  <div class="legal-overlay" id="blogModal">
+    <div class="legal-box">
+      <div class="legal-hdr">
+        <div class="legal-hdr-title" id="blogModalTitle">Blog Post</div><button class="legal-close"
+          onclick="closeLegal('blogModal')">?</button>
+      </div>
+      <div class="legal-content" id="blogModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ----------------------------------
+     JAVASCRIPT
+---------------------------------- -->
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
+
+
+  <!-- EXIT INTENT MODAL -->
+  <div class="exit-modal-overlay" id="exitModal">
+    <div class="exit-box">
+      <button class="exit-close" onclick="document.getElementById('exitModal').classList.remove('open')">?</button>
+      <h2 style="font-family:var(--font-d); font-size:2rem; margin-bottom:12px; color:var(--gold);">WAIT! Don't Leave
+        Empty Handed</h2>
+      <p style="color:var(--text-2); margin-bottom:24px; font-size:15px;">Unlock the Ultimate VIP Membership with a
+        <strong style="color:var(--green)">75% OFF</strong> secret discount before you go!
+      </p>
+      <a href="#membership" onclick="document.getElementById('exitModal').classList.remove('open')"
+        class="btn btn-gold btn-lg" style="width:100%; display:block; text-align:center;">Claim My Discount Now ?</a>
+    </div>
+  </div>
+
+  <!-- LIVE PROOF TOAST -->
+  <div class="live-proof-toast" id="liveProofToast">
+    <div class="lpt-img" id="lptImg">??</div>
+    <div style="flex:1;">
+      <div class="lpt-text" id="lptText"></div>
+      <div class="lpt-time" id="lptTime">Just now</div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
